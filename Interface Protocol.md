@@ -1,147 +1,147 @@
-# 概览
+﻿# Overview
 
-`ssmgr` 利用 shadowsocks 的 manager API 工作，支持 python 和 libev 版本。假设有 n 台服务器，每台服务器上均需要安装 shadowsocks，然后启动一个`ssmgr`，配置文件里的 type 一栏填上 s，代表这是 shadowsocks 的前置系统，然后再开启一个 plugin，即可管理这 n 台服务器上的 shadowsocks 了，如下图所示：
+`ssmgr` uses the shadowsocks manager API to work with python and libev versions. Suppose there are n servers, each server need to install shadowsocks, and then start a `ssmgr` configuration file type column filled s, on behalf of this is shadowsocks front system, and then open a plugin, you can Management of these n servers shadowsocks, as shown below:
 
-```
-+-------------+    +-------------+       +------+
-| Shadowsocks |    | Shadowsocks |  ...  |      |
-| manager API |    | manager API |       |      |
-+-------------+    +-------------+       +------+
-       |                 |                  |
-       |                 |                  |
-+-------------+    +-------------+       +------+
-| ssmgr       |    | ssmgr       |  ...  |      |
-| with type s |    | with type s |       |      |
-+-------------+    +-------------+       +------+
-       |                 |                  |
-       +------------+----+--------  ...  ---+
-                    |
-                    |
-             +---------------+
-             | ssmgr plugins |
-             |  with type m  |
-             +---------------+
-```
+`` `
++ ------------- + + ------------- + + ------ +
+Shadowsocks | Shadowsocks |
+| manager API | | manager API | | |
++ ------------- + + ------------- + + ------ +
+       | | |
+       | | |
++ ------------- + + ------------- + + ------ +
+| ssmgr | | ssmgr | ... | |
+| with type s | | with type s | | |
++ ------------- + + ------------- + + ------ +
+       | | |
+       + ------------ + ---- + -------- ... --- +
+                    |
+                    |
+             + --------------- +
+             | ssmgr plugins |
+             with type m |
+             + --------------- +
+`` `
 
 # Shadowsocks manager API
 
-shadowsocks 的 manager API 可以参考[官方文档](https://github.com/shadowsocks/shadowsocks/wiki/Manage-Multiple-Users)，采用 UDP 协议，指令比较简单，以
-```
-command[: JSON data]
-```
-的格式发送指令，即可添加端口、删除端口、返回流量信息。由于这个接口设计过于简单，所以需要运行一个前置系统用于更加复杂、容错的设计。
+shadowsocks manager API can refer to [official document] (https://github.com/shadowsocks/shadowsocks/wiki/Manage-Multiple-Users), using UDP protocol, the command is relatively simple to
+`` `
+command [: JSON data]
+`` `
+Send the order form, can add the port, delete the port, return the flow information. Because of this interface design is too simple, so you need to run a front-end system for more complex, fault-tolerant design.
 
 # ssmgr API
 
-ssmgr 之间采用 TCP socket 的方式通讯，接口协议如下：
+ssmgr way to use TCP socket communication, the interface protocol is as follows:
 
-发送：`[2字节 消息长度][6字节时间戳][指令][4字节 校验码]`  
-返回：`[2字节 消息长度][指令]`
+Send: `[2 bytes message length] [6 bytes time stamp] [instruction] [4 bytes check code]`
+Returns: `[2 bytes message length] [instruction]`
 
-## 列出服务器上的端口和密码
+## List the port and password on the server
 
-```
-发送：
+`` `
+send:
 {
-  command: 'list'
+  command: 'list'
 }
-返回：
+return:
 [
-  { port: 1234, password: '5678'},
-  { port: 1235, password: '5678'}
+  {port: 1234, password: '5678'},
+  {port: 1235, password: '5678'}
 ]
-```
+`` `
 
-## 添加端口
+## Add port
 
-```
-发送：
+`` `
+send:
 {
-  command: 'add',
-  port: 1234,
-  password: 'qwer'
+  command: 'add',
+  port: 1234,
+  password: 'qwer'
 }
-返回
+return
 {
-  port: 1234,
-  password: 'qwer'
+  port: 1234,
+  password: 'qwer'
 }
-```
+`` `
 
-## 删除端口
+## delete port
 
-```
-发送：
+`` `
+send:
 {
-  command: 'del',
-  port: '1234
+  command: 'del',
+  port: '1234
 }
-返回：
+return:
 {
-  port: '1234
+  port: '1234
 }
-```
+`` `
 
-## 修改密码
+## change Password
 
-```
-发送：
+`` `
+send:
 {
-  command: 'pwd'
-  port: 1234,
-  password: 'asdfgh'
+  command: 'pwd'
+  port: 1234,
+  password: 'asdfgh'
 }
-返回：
+return:
 {
-  port: 1234,
-  password: 'asdfgh'
+  port: 1234,
+  password: 'asdfgh'
 }
-```
+`` `
 
-## 查询流量
+## query traffic
 
-```
-发送：
+`` `
+send:
 {
-  command: 'flow',
-  port: 1234,
-  options: {
-    startTime: 1489137503258,
-    endTime: 1489137603258,
-    clear: true
-  }
+  command: 'flow',
+  port: 1234,
+  options: {
+    startTime: 1489137503258,
+    endTime: 1489137603258,
+    clear: true
+  }
 }
-返回：
+return:
 [
-  { port: 1234, sumFlow: 1234 },
-  { port: 1235, sumFlow: 1234 }
+  {port: 1234, sumFlow: 1234},
+  {port: 1235, sumFlow: 1234}
 ]
-```
+`` `
 
-## 查询版本号
+## query version number
 
-```
-发送：
+`` `
+send:
 {
-  command: 'version'
+  command: 'version'
 }
-返回：
+return:
 {
-  version: 0.9.0
+  version: 0.9.0
 }
-```
+`` `
 
-## 查询连接IP
+## query connection IP
 
-```
-发送：
+`` `
+send:
 {
-  command: 'ip',
-  port: 1234
+  command: 'ip',
+  port: 1234
 }
-返回：
+return:
 [
-  '1.1.1.1',
-  '2.2.2.2'
+  '1.1.1.1',
+  '2.2.2.2'
 ]
-```
+`` `

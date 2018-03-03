@@ -1,6 +1,6 @@
 ﻿## Introduction
 
-* [Interface Protocols] (https://github.com/shadowsocks/shadowsocks-manager/wiki/ Interface Protocols)
+* [Interface Protocols] (https://github.com/7dir/shadowsocks-manager/wiki/ Interface Protocols)
 
 ## Tutorial:
 

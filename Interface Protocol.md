@@ -3,24 +3,24 @@
 `ssmgr` uses the shadowsocks manager API to work with python and libev versions. Suppose there are n servers, each server need to install shadowsocks, and then start a `ssmgr` configuration file type column filled s, on behalf of this is shadowsocks front system, and then open a plugin, you can Management of these n servers shadowsocks, as shown below:
 
 ```
-+ ------------- + + ------------- + + ------ +
-Shadowsocks | Shadowsocks |
-| manager API | | manager API | | |
-+ ------------- + + ------------- + + ------ +
-       | | |
-       | | |
-+ ------------- + + ------------- + + ------ +
-| ssmgr | | ssmgr | ... | |
-| with type s | | with type s | | |
-+ ------------- + + ------------- + + ------ +
-       | | |
-       + ------------ + ---- + -------- ... --- +
-                    |
-                    |
-             + --------------- +
-             | ssmgr plugins |
-             with type m |
-             + --------------- +
++-------------+    +-------------+       +------+
+| Shadowsocks |    | Shadowsocks |  ...  |      |
+| manager API |    | manager API |       |      |
++-------------+    +-------------+       +------+
+       |                 |                  |
+       |                 |                  |
++-------------+    +-------------+       +------+
+| ssmgr       |    | ssmgr       |  ...  |      |
+| with type s |    | with type s |       |      |
++-------------+    +-------------+       +------+
+       |                 |                  |
+       +------------+----+--------  ...  ---+
+                    |
+                    |
+             +---------------+
+             | ssmgr plugins |
+             |  with type m  |
+             +---------------+
 ```
 
 # Shadowsocks manager API

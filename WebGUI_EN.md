@@ -2,19 +2,19 @@
 
 When running `ssmgr` on s-side, just omit the` -r` argument to remove the `ss-manager` step and run it from` ssmgr`. Of course, the system first needs and installs The corresponding version of shadowsocks Caixing. The default is to run libev version, the encryption method aes-256-cfb:
 
-`` `
+```
 ssmgr -c xxx.yml -r
 ssmgr -c xxx.yml -r libev
 ssmgr -c xxx.yml -r libev: aes-256-gcm
 ssmgr -c xxx.yml -r python: aes-256-gcm
-`` `
+```
 
 #### Quick Docker deployment using Docker
 
 1. Install Docker
 2. Create a configuration file, this assumes the path is / your / config / file / default.yml
 
-    `` `
+    ```
     type: s
     shadowsocks:
       address: 127.0.0.1:1234
@@ -22,11 +22,11 @@ ssmgr -c xxx.yml -r python: aes-256-gcm
       address: 0.0.0.0:5678
       password: 'mypassword'
     db: 'db.sqlite'
-    `` `
+    ```
 
 3. Run
 
-    `` `
+    ```
     docker run \
         --name ssmgr \
         -idt \
@@ -35,7 +35,7 @@ ssmgr -c xxx.yml -r python: aes-256-gcm
         --net = host \
         gyteng / ssmgr \
         ssmgr -r libev: aes-256-cfb -c default.yml
-    `` `
+    ```
 
 4. Now you can add nodes in the Web side
 
@@ -51,20 +51,20 @@ When editing a server, the default Port Offset value is 0, and when it is not 0 
 
 Add the icon in the configuration file to specify the first page of the picture, you can use the absolute path or just fill in the file name (by default in `~ / .ssmgr`), the recommended image size is 256 x 256
 
-`` `
+```
 webgui:
   use: true
   host: '0.0.0.0'
   port: '80'
   site: 'https://yourwebsite.com'
   icon: 'icon.png'
-`` `
+```
 
 #### Forward smtp agreement
 
 For some does not support smtp protocol VPS, proxy forwarding method can be transferred to a supported VPS above to send mail, plus a `proxy` parameter:
 
-`` `
+```
 email:
   use: true
   type: 'smtp'
@@ -72,13 +72,13 @@ email:
   password: 'password'
   host: 'smtp.your-email.com'
   proxy: 'socks: //127.0.0.1: 1234 /'
-`` `
+```
 
 #### Use CDN
 
 Firebase, for example, first create `firebase.json`:
 
-`` `
+```
 {
   "database": {
     "rules": "database.rules.json"
@@ -98,32 +98,32 @@ Firebase, for example, first create `firebase.json`:
     ]
   }
 }
-`` `
+```
 
 Then the corresponding static file into the cdn folder:
 
-`` `
+```
 --- firebase.json
 \ - cdn --- libs
         \ - public --- views
-`` `
+```
 
 Then deploy to firebase, the last in the configuration file with cdn the corresponding path can be:
 
-`` `
+```
 webgui:
   use: true
   host: '0.0.0.0'
   port: '80'
   site: 'https://yourwebsite.com'
   cdn: 'https://xxx.xxx.com'
-`` `
+```
 
 #### Use JSON format configuration file
 
 If you do not want to use yaml format configuration file, or worry about indentation error, you can use JSON format, the first configuration file to `.json` end, s end like this:
 
-`` `
+```
 {
   "type": "s",
   "shadowsocks": {
@@ -135,4 +135,4 @@ If you do not want to use yaml format configuration file, or worry about indenta
   },
   "db": "ss.sqlite"
 }
-`` `
+```
